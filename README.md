@@ -1086,3 +1086,22 @@ A threshold leak, not a barrel pore: rings fall apart in ~10k steps; at 1:17 the
 Like magainin's carpet/toroidal leak above a peptide:lipid threshold. Not yet: voltage, a bag, peptides getting in
 from the water.
 
+## Peptides from the water onto a bag (e27)
+
+`experiments/e27_bag_water.py`: closed fatty-acid bag (R 8, half fatty acid, 1470 lipids) in water beads (ew 0.5, box
+30), 30 probes + sugar inside, sugar outside. Peptides start scattered in the water (`--start water`) or standing in
+the wall (`--start wall`, shortcut; room made for them, so only ~1000 lipids). Sides counted from the wall's local
+middle (`local_side`). Plot `experiments/e27_plot.py`, cut `experiments/e27_look.py`. 3 seeds x 200k each.
+
+| setup | peptides on bag (mean, 100-200k) | standing across (max) | water swapped at 200k | probes inside at 200k |
+|---|---|---|---|---|
+| plain bag | - | - | 0 / 0 / 0 | 30 / 30 / 30 |
+| 45 from water (1:33) | 3-4 of 45 | 2-3 | 0 / 0 / 0 | 30 / 30 / 30 |
+| 90 from water (1:16) | 6-8 of 90 | 3-4 | 0 / 0 / 0 | 30 / 30 / 30 |
+| 90 in wall (shortcut, ~1:11) | 41-50 of 90 | 90 at start, 10-15 at end | ~610-810 | 2 / 6 / 4 |
+
+Peptides from the water clump with each other (groups up to ~10) and only lie on the bag now and then: nothing gets
+in, nothing leaks. The shortcut bag tears from ~35-40k (hole ~10 beads wide, peptides on its edges), but it was
+built ~470 lipids short, so when peptides leave it can't cover itself: mostly a setup artefact. Real antimicrobial
+peptides are + charged and fold at the surface; ours are neutral and pre-folded.
+

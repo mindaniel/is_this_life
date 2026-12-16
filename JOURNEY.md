@@ -410,3 +410,33 @@ Running themes to come back to on camera:
 - Plot `runs/e26full/e26_water.png`; side slices `runs/e26full/e26_side_n32_s2.png` (leaky, bent wall with
   peptides spanning) vs `e26_side_n0_s0.png` (control). Footage idea: the side slice as a film, blue water
   threading past green peptide stripes.
+
+## Ep 19. A whole bag in real water: do the peptides get in by themselves? (2026-11-25 .. 12-16)
+
+- Question: e26 showed leaks only with the peptides already standing in a flat wall. More natural: a closed
+  fatty-acid bag floating in water beads, peptides starting loose in the water outside. Nothing tells them to go
+  in: water sticks to itself and not to oil, so oily beads get pushed out of the water (the real hydrophobic
+  effect). Inside the bag: 30 probes and some sugar (sugar outside too, so no osmotic push).
+- Setup: 4 setups x 3 seeds x 200k (~11 h each): 90 peptides start in water (1 per 16 lipids, above e26's leak
+  threshold); 45 in water (1 per 33, below it); plain bag; 90 standing in the wall from the start (shortcut, as e26).
+- Results:
+  - From the water, peptides don't get in. Only ~4-9% of them sit on the bag at any time, almost all lying flat
+    on the surface; at most 3-4 stand across the wall for a moment. The rest stick to each other in the water
+    (clumps of up to ~10, their oily sides hidden from the water together). Same as e25's implicit water.
+  - Natural runs and plain bag: zero water swapped, 30/30 probes and 11/11 sugar still inside at 200k.
+  - Shortcut (start in wall): peptides tip over and about half get pushed out into the water (span 90 -> 10-15);
+    from ~35-40k the bag leaks: probes 30 -> 2-6, water swapped 600-800 beads. The cut shows a tear ~10 beads wide
+    with peptides along its edges.
+- Big caveat on the shortcut: to fit 90 peptides in, the bag was built with 998-1015 lipids instead of 1470. When
+  half the peptides leave, the lipids left can't cover the bag, so it must tear. Most of that leak is the missing
+  lipids, not a peptide pore. Don't read it as "peptides make holes in bags".
+- Check: the logged water swaps (and small probe blips in the natural runs) measured from one average radius, so
+  water riding over a bump of the wall counted as crossing (35-107 "in" for the plain bag). Recounted the saved
+  ends from the wall's local middle (as e26): 0 for every natural run and the plain bag. e27 now counts this way.
+- So: with this peptide and this water, peptides prefer each other to the wall. Real magainin-type peptides do get
+  in from water, helped by charge (they're + and bacterial walls are -) and by folding at the surface. Our
+  peptides are neutral and pre-folded, so neither help is there.
+- Shortcuts: water stickiness 0.5 picked; coarse water; pre-folded neutral peptides; small bag (R8); no voltage;
+  the wall-start bag short of lipids.
+- Plot `runs/e27/e27_bag_water.png`; cuts `runs/e27/e27_cut_s0.png` .. `_s2.png` (plain / from water / shortcut
+  torn). Footage idea: the cut as a film, green clumps drifting past an untouched bag vs the torn shortcut bag.
