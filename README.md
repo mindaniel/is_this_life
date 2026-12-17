@@ -1105,3 +1105,24 @@ in, nothing leaks. The shortcut bag tears from ~35-40k (hole ~10 beads wide, pep
 built ~470 lipids short, so when peptides leave it can't cover itself: mostly a setup artefact. Real antimicrobial
 peptides are + charged and fold at the surface; ours are neutral and pre-folded.
 
+
+## Charge, folding and a light pump for the peptides (e27c)
+
+Same bag as e27, but fatty-acid heads titrate at pH 5 (`--ph 5`, ~half charged), peptides carry + (`lys`), and
+`--kind chain` makes floppy 18-bead chains that fold by Monte Carlo (`alife/chem/folding.py`, H-bond i -> i+4 worth
+`--e-h` only where water is scarce). `--tar 30 --light` adds the e21 tar light pump. 6 setups x 3 seeds x 200k
+(`runs/e27c/`). Plot `experiments/e27c_plot.py`, cut `experiments/e27c_look.py`. Means over 100-200k.
+
+| setup | peptides on bag (of 90) | standing across (max) | folded (water / wall) | inner - outer charged share | water swapped (flood fill) | probes in |
+|---|---|---|---|---|---|---|
+| plain charged bag | - | - | - | -0.02..-0.06 | 0 / 2 / 0 | 30 x3 |
+| stiff ladders +3 | 9 / 9 / 9 | 3-6 | - | -0.03..-0.06 | 7 / 3 / 2 | 30 x3 |
+| chains +3 | 7 / 11 / 11 | 2-4 | 0.88 / 0.89 | -0.04..-0.05 | 0 / 0 / 2 | 30 x3 |
+| chains, no charge | 14 / 10 / 10 | 2-4 | 0.88 / 0.89 | -0.02..-0.04 | 6 / 4 / 27 | 30 x3 |
+| chains + tar, light | 8 / 10 / 10 | 2-3 | 0.88 / 0.89 | **-0.33..-0.40** (day lows 0.0-0.05 inside) | 0 / 2 / 0 | 30 x3 |
+| chains + tar, dark | 9 / 9 / 10 | 2-3 | 0.88 / 0.89 | -0.03..-0.04 | 4 / 6 / 6 | 30 x3 |
+
+(Ep 19 neutral ladders: 6-8 of 90.) Charge helps only a little, folding chains clump in water (groups up to 40), and
+the light pump empties the inner heads of charge but brings no peptides in. All bags sealed. Caveat: e_h 8 was tuned
+on 20k-step runs and is too strong: given 200k steps chains fold in water too, so "fold at the wall" was not tested.
+The raw `wat_in` column is fooled by peptide clumps on wall bumps (78-287); use the flood-fill recount.

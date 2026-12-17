@@ -33,7 +33,7 @@ from alife.chem.molecules import add_lipid3, peptide3   # noqa: E402
 from alife.chem.world import TAILS, World   # noqa: E402
 
 WAT, PEP = INDEX["wat"], INDEX["pep"]
-POLAR = ["head", "fa_head", "fa_acid", "fa_oh", "pep", "sugar", "carb", "Na", "K", "Cl", "Ca", "Mg"]
+POLAR = ["head", "fa_head", "fa_acid", "fa_oh", "pep", "sugar", "carb", "Na", "K", "Cl", "Ca", "Mg", "lys"]
 HEADS = [INDEX[h] for h in ("head", "fa_head", "fa_acid", "fa_oh")]
 FIELDS = ["step", "cross", "in_core", "thick", "rough", "D_wat", "span", "pep_cluster", "clusters3"]
 

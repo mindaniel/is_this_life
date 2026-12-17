@@ -167,14 +167,15 @@ def vesicle3(world, center, radius, n_tails=2, area=1.2, head="head"):
     return count
 
 
-def peptide3(world, center, axis, side, length=7, caps=1, oily="pho"):
+def peptide3(world, center, axis, side, length=7, caps=1, oily="pho", lys=()):
     """Stiff amphipathic peptide helix, as a two-stripe ladder centred at `center` along unit `axis`.
     Stripe A (water-loving "pep") and stripe B (oily, `caps` polar rungs at each end) are one bond apart
     along unit `side` (perpendicular to axis). Rungs, diagonals and bends hold it straight and flat.
-    Shortcut (flagged): the helix comes ready-folded with a chosen sequence."""
+    Shortcut (flagged): the helix comes ready-folded with a chosen sequence.
+    lys: positions on stripe A that are lysine (+1) instead of pep."""
     r0 = world.rules.bond_r0
     pts = peptide_points(center, axis, side, length, r0)
-    types = ["pep"] * length + ["pep" if i < caps or i >= length - caps else oily for i in range(length)]
+    types = ["lys" if i in lys else "pep" for i in range(length)] + ["pep" if i < caps or i >= length - caps else oily for i in range(length)]
     bonds = ([(i, i + 1) for i in range(length - 1)] + [(length + i, length + i + 1) for i in range(length - 1)]
              + [(i, length + i) for i in range(length)])
     bends = [(i, i + 2) for i in range(length - 2)] + [(length + i, length + i + 2) for i in range(length - 2)]
@@ -191,3 +192,24 @@ def peptide_points(center, axis, side, length=7, r0=1.0):
     k = (np.arange(length) - (length - 1) / 2) * r0
     a = np.asarray(center, float) + np.outer(k, axis) - 0.5 * r0 * side
     return np.vstack([a, a + r0 * side])
+
+def coil_points(rng, start, n, ok, step=1.02, gap=1.0, tries=200):
+    """Self-avoiding random walk of n points from `start` (bond `step`): an unfolded peptide chain.
+    ok(p) -> bool says whether a point is free (e.g. far from other beads). None if it got stuck."""
+    pts = [np.asarray(start, float)]
+    for _ in range(n - 1):
+        for _ in range(tries):
+            u = rng.normal(size=3)
+            q = pts[-1] + step * u / np.linalg.norm(u)
+            if (len(pts) < 2 or np.linalg.norm(np.array(pts[:-1]) - q, axis=1).min() > gap) and ok(q):
+                pts.append(q)
+                break
+        else:
+            return None
+    return np.array(pts)
+
+
+def chain3(world, pts, types):
+    """A plain chain molecule (bond between neighbours, no bends): e.g. an unfolded peptide (folding.Helix)."""
+    world.add_molecule(pts, types, [(i, i + 1) for i in range(len(types) - 1)])
+    return np.arange(world.n - len(types), world.n)

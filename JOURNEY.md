@@ -440,3 +440,48 @@ Running themes to come back to on camera:
   the wall-start bag short of lipids.
 - Plot `runs/e27/e27_bag_water.png`; cuts `runs/e27/e27_cut_s0.png` .. `_s2.png` (plain / from water / shortcut
   torn). Footage idea: the cut as a film, green clumps drifting past an untouched bag vs the torn shortcut bag.
+
+## Ep 20. Three helps for the peptides: charge, folding, a light pump (2026-12-16 .. 17)
+
+- Question: in Ep 19 neutral, pre-folded peptides clumped in the water and never got into the bag. Real
+  antimicrobial peptides have three helps: they are + charged (the wall is -), they fold into a helix only when they
+  reach the wall, and living cells have a voltage across the wall. Try all three.
+- What's new:
+  - The wall's fatty-acid heads take and lose H+ at pH 5 (about half charged, -), as in e17.
+  - Bead `lys` (+1) on the peptides' water side: stiff ladders with 3 lys, or floppy 18-bead chains (7 oily, 3 lys,
+    8 water-loving, arranged like magainin).
+  - Folding (`alife/chem/folding.py`): a chain turn "clicks" into helix shape (the H-bond from bead i to i+4) by
+    Monte Carlo. The H-bond is only worth something where water is scarce, so nothing says "fold at the wall": the
+    wall just has less water.
+  - The e21 tar light pump: 30 tar beads in the water, light switching every 20k steps.
+- Setup: 6 setups x 3 seeds x 200k: plain bag, 90 charged ladders, 90 charged chains, 90 uncharged chains, chains +
+  tar in light, chains + tar in the dark.
+- Results:
+  - Charge barely helps. Charged ladders start fast (12-20% on the bag in the first few thousand steps) but settle
+    at ~9 of 90 on the bag, vs 6-8 neutral in Ep 19. At most 3-6 stand across, for a moment.
+  - Folding chains: also ~7-14 of 90 on the bag, charged or not (no difference). They clump in the water, in
+    groups up to 40.
+  - The light pump works, much harder than in e21: by day the inner heads lose almost all their charge (inner
+    charged share 0.0-0.1 vs 0.49 outside; e21 got only 0.05-0.09 apart). At night it recovers only partway (to
+    ~0.2-0.3), then the next day pushes it down again. Dark tar: no gap (like the plain bag, -0.03).
+  - But the pump doesn't bring peptides in either: same ~8-10 of 90 on the bag as in the dark.
+  - Every bag stays sealed: 30/30 probes inside, 0-7 water beads changed side (plain bag 0-2; one uncharged-chain
+    run 27).
+- My mistake (folding): I tuned the H-bond strength (e_h 8) in 20k-step test runs, where chains in water stayed
+  ~15% folded. That was too short: chains flip into a full helix one at a time and stay folded (a folded helix
+  covers its own ends, so it keeps them dry). Given 200k steps, every chain folded, in water too (88% everywhere,
+  92% even for chains floating alone). So the "fold only at the wall" test didn't happen. It needs a weaker e_h,
+  tuned so that a ready-made helix in water unfolds, and long runs to check.
+- Check: the logged water swaps showed 78-287 "crossings" in 5 runs while the inside water stayed the same. The
+  wall's-local-middle count was fooled by peptide clumps sitting on bumps of the wall. Recounted the saved ends by
+  flood fill (water closed in by the wall): 0-7. The plot uses that.
+- Why so little effect? At pH 5 the wall is only half charged and our salt screening is strong, so +3 is a weak
+  pull. And the peptides like each other's oily sides more than the wall.
+- About the pump: it makes the inside acid, the opposite of a real cell (inside negative). It only changes the
+  charge of the inner heads. There are no ions free to move, so no real voltage acts on the peptides.
+- Shortcuts: helix shape given (only on/off is free) and e_h hand-tuned (badly, see above); one bead per residue;
+  helix hand random; counter-ions and H+ implicit; tar placed in the water, not made by chemistry; pump sign
+  reversed vs real cells; water stickiness 0.5 picked; small bag (R 8).
+- Plot `runs/e27c/e27c.png`; cut `runs/e27c/e27c_cut_s0.png` (plain / ladders / chains / tar light). Footage idea:
+  the inner charged share in light swinging with day and night next to the dark control, then the cut with green
+  clumps and black tar on the bag.

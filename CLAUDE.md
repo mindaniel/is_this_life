@@ -158,6 +158,13 @@ energy rules + copying with errors + selection.
   `--bundle k` ready-made peptide rings, `--start pkl` carry on. ~64 ms/step for 6k beads. `e26_plot.py`, `e26_look.py`.
 - `experiments/e27_bag_water.py`: closed bag in water beads, peptides `--start water|wall`, probes/sugar inside; sides by
   `local_side` (wall's local middle). ~200 ms/step for 19k beads (200k = ~11 h). `e27_plot.py`, `e27_look.py` (cut).
+- Bead `lys` (+1 peptide side chain, end of table). `molecules.peptide3(lys=)`, `coil_points` / `chain3` (floppy chain).
+  `alife/chem/folding.py`: `Helix` (Monte Carlo on/off of helix turns, H-bond i->i+4 worth e_h x dryness = 1 - water
+  near the turn's ends / bulk; springs to the ideal helix as world.external), `sequence(n)` (magainin-like wheel).
+  `experiments/check_folding.py` (force check; water / flat-wall tests). e27 flags `--ph --pka --kind ladder|chain --lys
+  --n-res --lys-every --e-h --n-ref --tar --tar-oily --light --period`; logs q_in/q_out, helix (all/wall/free), pho_core,
+  tar_wall, pumps, light; saves helix_on. `e27c_plot.py` (water swaps by flood fill, `water_pockets3`), `e27c_look.py`.
+  Count bag crossings by flood fill: `local_side` is fooled by peptide clumps on wall bumps.
 
 ## Rules of thumb (learned the hard way)
 
@@ -374,6 +381,11 @@ energy rules + copying with errors + selection.
   bag). Wall-start shortcut tears (probes 30 -> 2-6) but was built ~470 lipids short: artefact. Raw wat_in/out in those CSVs
   used one median radius (bump artefact); recounted ends with `local_side`. Next options: charged peptides (+) on a
   charged (-) wall, peptides folding at the surface, or a natural voltage (e21 tar pump).
+- (2026-12-17) e27c (`runs/e27c/`, pH 5 wall, 6 setups x 3 seeds x 200k): +3 ladders ~9/90 on the bag (neutral 6-8),
+  folding chains 7-14/90 charged or not, clump in water (up to 40). Tar light pump: inner charged share 0.0-0.1 by day
+  vs 0.49 outside (gap -0.33..-0.40; dark -0.03), but no more peptides on the bag. All sealed (flood fill 0-7 swapped).
+  e_h 8 is too strong: calibration (20k) was too short, chains fold in water too at 200k (0.88). Retune e_h so a
+  ready-made helix in water unfolds before using chains again.
 
 ## Next steps (user's choice; ask before starting a big one)
 

@@ -44,6 +44,7 @@ ELEMENTS = [
     ("pep",      0,   1.00, 0.0, "#6BAED6", "peptide: backbone + water-loving side chain (serine-like); one stripe of a helix"),
     ("pho",      0,   1.00, 1.0, "#8C510A", "peptide: oily side chain (leucine/valine-like); the helix's oily stripe"),
     ("wat",      0,   1.00, 0.0, "#9ECAE1", "water as beads (explicit solvent, ~4 water molecules): sticks to itself and to polar beads (set by the experiment)"),
+    ("lys",     +1,   1.00, 0.0, "#54278F", "peptide: lysine-like side chain, NH3+ (+1, water-loving); antimicrobial peptides carry several"),
 ]
 
 NAMES = [row[0] for row in ELEMENTS]
